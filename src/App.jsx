@@ -73,13 +73,13 @@ const reviews = [
 const projectImages = [
   {
     title: 'Кухня-гостиная, 54 м²',
-    before: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80',
-    after: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=80',
+    before: './images/kitchen-before.png',
+    after: './images/kitchen-after.png',
   },
   {
-    title: 'Квартира в новостройке, 72 м²',
-    before: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80',
-    after: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80',
+    title: 'Спальня, 18 м²',
+    before: './images/bedroom-before.png',
+    after: './images/bedroom-after.png',
   },
 ]
 
@@ -104,8 +104,8 @@ function BeforeAfter({ item }) {
     <article className="border border-line bg-white p-3">
       <div className="relative aspect-[4/3] overflow-hidden bg-soft">
         <img className="absolute inset-0 h-full w-full object-cover" src={item.after} alt={`${item.title} после ремонта`} />
-        <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
-          <img className="h-full max-w-none object-cover" style={{ width: 'calc(100vw - 2rem)', minWidth: '100%' }} src={item.before} alt={`${item.title} до ремонта`} />
+        <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+          <img className="h-full w-full object-cover" src={item.before} alt={`${item.title} до ремонта`} />
         </div>
         <div className="absolute bottom-3 left-3 z-10 bg-ink px-2 py-1 text-xs font-bold text-white">ДО</div>
         <div className="absolute bottom-3 right-3 z-10 bg-accent px-2 py-1 text-xs font-bold text-white">ПОСЛЕ</div>

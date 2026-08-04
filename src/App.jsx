@@ -87,6 +87,28 @@ function formatPrice(value) {
   return new Intl.NumberFormat('ru-RU').format(Math.round(value)) + ' ₸'
 }
 
+function formatPhone(value) {
+  const rawValue = value.trim()
+  let digits = rawValue.replace(/\D/g, '')
+
+  if (rawValue.startsWith('+7')) {
+    digits = digits.slice(1)
+  } else if (digits.length > 10 && (digits.startsWith('7') || digits.startsWith('8'))) {
+    digits = digits.slice(1)
+  }
+
+  const localNumber = digits.slice(0, 10)
+  if (!localNumber) return rawValue.startsWith('+7') ? '+7 ' : ''
+
+  let formatted = `+7 (${localNumber.slice(0, 3)}`
+  if (localNumber.length >= 3) formatted += ')'
+  if (localNumber.length > 3) formatted += ` ${localNumber.slice(3, 6)}`
+  if (localNumber.length > 6) formatted += `-${localNumber.slice(6, 8)}`
+  if (localNumber.length > 8) formatted += `-${localNumber.slice(8, 10)}`
+
+  return formatted
+}
+
 function SectionTitle({ eyebrow, title, text }) {
   return (
     <div className="mb-8 max-w-2xl">
@@ -154,7 +176,7 @@ function App() {
 
   const submitLead = (event) => {
     event.preventDefault()
-    if (!form.name.trim() || form.phone.replace(/\D/g, '').length < 10) {
+    if (!form.name.trim() || form.phone.replace(/\D/g, '').length !== 11) {
       setFormError('Укажите имя и корректный номер телефона.')
       return
     }
@@ -412,7 +434,20 @@ function App() {
               </label>
               <label className="grid gap-2">
                 <span className="text-sm font-bold">Телефон</span>
-                <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="border border-line bg-paper px-4 py-3" placeholder="+7 700 000 00 00" inputMode="tel" autoComplete="tel" />
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: formatPhone(e.target.value) })}
+                  onFocus={() => !form.phone && setForm({ ...form, phone: '+7 ' })}
+                  onBlur={() => form.phone.trim() === '+7' && setForm({ ...form, phone: '' })}
+                  className="border border-line bg-paper px-4 py-3"
+                  placeholder="+7 (700) 000-00-00"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={18}
+                  aria-describedby="phone-hint"
+                />
+                <span id="phone-hint" className="text-xs text-black/45">10 цифр после +7</span>
               </label>
               <label className="grid gap-2">
                 <span className="text-sm font-bold">Город</span>

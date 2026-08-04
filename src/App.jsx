@@ -445,9 +445,7 @@ function App() {
                   inputMode="tel"
                   autoComplete="tel"
                   maxLength={18}
-                  aria-describedby="phone-hint"
                 />
-                <span id="phone-hint" className="text-xs text-black/45">10 цифр после +7</span>
               </label>
               <label className="grid gap-2">
                 <span className="text-sm font-bold">Город</span>
